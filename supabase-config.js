@@ -1,4 +1,6 @@
-// Paste your Supabase project URL and anon/publishable key here.
-// NEVER put a service_role key or database password in website files.
-window.BHAVA_SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
-window.BHAVA_SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_OR_PUBLISHABLE_KEY";
+
+// BHAVA FASHION - Supabase Configuration
+
+window.BHAVA_SUPABASE_URL = "https://ndqswifjbxirhzcdxubg.supabase.co";
+
+window.BHAVA_SUPABASE_ANON_KEY = "sb_publishable_Qg7OzaBUp1kceBCfIucVHw_aVgG_c3l";
