@@ -1,98 +1,371 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BHAVA FASHION | Admin</title><link rel="stylesheet" href="styles.css">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BHAVA FASHION - Admin</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
 <style>
-body{background:#f8f5ef}.admin{max-width:900px;margin:35px auto;padding:20px}.panel{background:white;border:1px solid #e8dfd1;padding:22px;margin:16px 0}
-input,select{width:100%;padding:12px;border:1px solid #ddd;margin:7px 0 14px;box-sizing:border-box}
-button,.button{padding:12px 17px;background:#29241d;color:white;border:0;cursor:pointer;text-decoration:none;display:inline-block}
-button.secondary{background:#eee8df;color:#29241d}.hidden{display:none}.muted{color:#756e63;font-size:14px}
-.productrow{display:flex;gap:14px;align-items:center;border-top:1px solid #eee;padding:12px 0}.productrow img{width:65px;height:65px;object-fit:cover;background:#eee}
-.notice{padding:12px;background:#f5efe4;margin:12px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media(max-width:600px){.grid{grid-template-columns:1fr}.admin{padding:12px}}
-</style></head><body>
-<div class="admin">
-  <a href="index.html">← View customer website</a>
-  <h1>BHAVA FASHION</h1><p class="muted">Secure staff login</p>
-  <div id="setupWarning" class="notice hidden">Supabase setup is incomplete. Follow SETUP-GUIDE.txt first.</div>
-  <section id="loginBox" class="panel">
-    <h2>Staff Login</h2>
-    <label>Email</label><input id="email" type="email" autocomplete="username" placeholder="Your login email">
-    <label>Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Password">
-    <button id="loginBtn">Login</button><p id="loginMessage" class="muted"></p>
-    <p class="muted">Accounts are created by the website owner. Public sign-up is disabled.</p>
-  </section>
-  <section id="dashboard" class="hidden">
-    <div class="panel"><div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap">
-      <div><h2 id="welcome">Dashboard</h2><p id="roleText" class="muted"></p></div><button class="secondary" id="logoutBtn">Log out</button>
-    </div><div id="permissionNote" class="notice"></div></div>
-    <section id="ownerTools" class="panel hidden">
-      <h2>Add a Product</h2>
-      <form id="productForm">
-        <label>Product name</label><input id="pname" required maxlength="100" placeholder="e.g. Classic Fit Shirt">
-        <div class="grid"><div><label>Category</label><select id="pcat"><option>T-Shirts</option><option>Shirts</option><option>Jeans</option><option>Trousers</option><option>Goggles</option><option>Purses</option><option>Belts</option><option>Jackets</option></select></div>
-        <div><label>Price (₹)</label><input id="price" type="number" min="0" step="0.01" required placeholder="e.g. 799"></div></div>
-        <label>Sizes / details</label><input id="sizes" placeholder="e.g. M, L, XL">
-        <label>Product photo</label><input id="photo" type="file" accept="image/*" required>
-        <button type="submit">Upload & Publish Product</button><p id="formMessage" class="muted"></p>
-      </form>
-    </section>
-    <section class="panel"><h2>Product Catalogue</h2><p class="muted">Owner can manage products. Developer login is view-only.</p><div id="staffProducts"></div></section>
-  </section>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f4f4;font-family:Arial,sans-serif;color:#222}
+header{background:#171717;color:white;padding:20px;text-align:center}
+header h1{margin:0;font-size:23px}
+.container{max-width:700px;margin:22px auto;padding:15px}
+.card{background:white;padding:20px;border-radius:10px;margin-bottom:18px;box-shadow:0 2px 10px #00000010}
+h2{font-size:20px;margin-top:0}
+input,select,textarea{width:100%;padding:12px;margin:7px 0 14px;border:1px solid #ccc;border-radius:6px;font-size:15px}
+button{border:0;border-radius:6px;padding:12px 16px;background:#171717;color:white;font-size:15px;cursor:pointer}
+button:disabled{opacity:.5}
+.green{background:#168b48}
+.red{background:#b52b2b}
+.product{border:1px solid #ddd;padding:12px;border-radius:8px;margin:12px 0}
+.product img{width:100%;height:170px;object-fit:cover;border-radius:6px}
+.actions{display:flex;gap:8px;margin-top:10px}
+.actions button{flex:1}
+.hidden{display:none}
+#message{padding:10px;margin:10px 0;border-radius:6px;background:#eee;white-space:pre-wrap}
+.small{font-size:13px;color:#666}
+</style>
+</head>
+<body>
+
+<header>
+<h1>BHAVA FASHION</h1>
+<p>Admin Dashboard</p>
+</header>
+
+<div class="container">
+
+<div id="message" class="hidden"></div>
+
+<section class="card" id="loginBox">
+<h2>Admin Login</h2>
+<form id="loginForm">
+<label>Email</label>
+<input id="email" type="email" required placeholder="Your admin email">
+<label>Password</label>
+<input id="password" type="password" required placeholder="Your password">
+<button class="green" type="submit">Login</button>
+</form>
+<p class="small">Use the account you created in Supabase Authentication.</p>
+</section>
+
+<section id="dashboard" class="hidden">
+
+<div class="card">
+<h2>Admin Dashboard</h2>
+<p id="adminEmail" class="small"></p>
+<button id="logoutBtn" class="red" type="button">Logout</button>
 </div>
+
+<div class="card">
+<h2 id="formTitle">Add New Product</h2>
+<form id="productForm">
+<label>Product Name</label>
+<input id="name" required maxlength="100" placeholder="Example: Cotton T-Shirt">
+
+<label>Category</label>
+<select id="category" required>
+<option value="">Select Category</option>
+<option>T-Shirts</option>
+<option>Shirts</option>
+<option>Jeans</option>
+<option>Trousers</option>
+<option>Jackets</option>
+<option>Goggles</option>
+<option>Purses</option>
+<option>Belts</option>
+</select>
+
+<label>Price (₹)</label>
+<input id="price" type="number" min="0" step="0.01" required placeholder="Enter price">
+
+<label>Description</label>
+<textarea id="description" rows="3" placeholder="Product details"></textarea>
+
+<label>Stock Quantity</label>
+<input id="stock" type="number" min="0" step="1" value="1">
+
+<label>Product Photo</label>
+<input id="photo" type="file" accept="image/jpeg,image/png,image/webp">
+<p class="small">Maximum photo size: 5 MB. For a new product, select a photo.</p>
+
+<button class="green" id="saveBtn" type="submit">Save Product</button>
+<button id="cancelEdit" type="button" class="hidden">Cancel Edit</button>
+</form>
+</div>
+
+<div class="card">
+<h2>Your Products</h2>
+<div id="productList">Loading products...</div>
+</div>
+
+</section>
+</div>
+
 <script>
-const configured = window.BHAVA_SUPABASE_URL && !window.BHAVA_SUPABASE_URL.startsWith("YOUR_") &&
-  window.BHAVA_SUPABASE_ANON_KEY && !window.BHAVA_SUPABASE_ANON_KEY.startsWith("YOUR_");
-const warning=document.getElementById("setupWarning");
-if(!configured){warning.classList.remove("hidden");document.getElementById("loginBtn").disabled=true;}
-let sb = configured ? window.supabase.createClient(window.BHAVA_SUPABASE_URL,window.BHAVA_SUPABASE_ANON_KEY) : null;
-const $=id=>document.getElementById(id);
-async function loadDashboard(){
-  if(!sb)return;
-  const {data:{session}}=await sb.auth.getSession();
-  if(!session){$("loginBox").classList.remove("hidden");$("dashboard").classList.add("hidden");return;}
-  const {data:profile,error}=await sb.from("profiles").select("full_name,role").eq("id",session.user.id).single();
-  if(error||!profile){$("loginMessage").textContent="No staff profile found. Ask the owner to assign your account role.";await sb.auth.signOut();return;}
-  $("loginBox").classList.add("hidden");$("dashboard").classList.remove("hidden");
-  $("welcome").textContent="Welcome, "+profile.full_name;
-  $("roleText").textContent="Signed in as: "+profile.role.toUpperCase();
-  $("permissionNote").textContent=profile.role==="owner"?"Owner access: you can add and remove products and set prices.":"Developer access: view-only dashboard. Product and pricing changes are reserved for the shop owner.";
-  $("ownerTools").classList.toggle("hidden",profile.role!=="owner");
-  await loadProducts(profile.role);
+const client = window.supabase.createClient(
+  window.BHAVA_SUPABASE_URL,
+  window.BHAVA_SUPABASE_ANON_KEY
+);
+
+const $ = id => document.getElementById(id);
+let editingId = null;
+let editingImage = null;
+let currentUser = null;
+
+function message(text) {
+  $("message").textContent = text;
+  $("message").classList.remove("hidden");
 }
-async function loadProducts(role){
-  const {data,error}=await sb.from("products").select("*").order("created_at",{ascending:false});
-  if(error){$("staffProducts").textContent=error.message;return;}
-  $("staffProducts").innerHTML=data.length?"":"No products added yet.";
-  (data||[]).forEach(p=>{
-    const row=document.createElement("div");row.className="productrow";
-    const img=document.createElement("img");img.src=p.image_url||"";img.alt=p.name;
-    const info=document.createElement("div");info.style.flex="1";
-    const title=document.createElement("strong");title.textContent=p.name;
-    const detail=document.createElement("div");detail.className="muted";detail.textContent=p.category+" · ₹"+p.price+" · "+(p.active?"Visible":"Hidden");
-    info.append(title,detail);row.append(img,info);
-    if(role==="owner"){
-      const del=document.createElement("button");del.className="secondary";del.textContent="Delete";
-      del.onclick=async()=>{if(!confirm("Delete "+p.name+"?"))return;const {error}=await sb.from("products").delete().eq("id",p.id);if(error)alert(error.message);else loadProducts(role);};
-      row.append(del);
-    }
-    $("staffProducts").append(row);
+
+function hideMessage() {
+  $("message").classList.add("hidden");
+}
+
+function showDashboard(user) {
+  currentUser = user;
+  $("loginBox").classList.add("hidden");
+  $("dashboard").classList.remove("hidden");
+  $("adminEmail").textContent = "Logged in: " + user.email;
+  loadProducts();
+}
+
+function showLogin() {
+  currentUser = null;
+  $("loginBox").classList.remove("hidden");
+  $("dashboard").classList.add("hidden");
+}
+
+async function checkSession() {
+  const {data, error} = await client.auth.getSession();
+  if (error) {
+    message(error.message);
+    return;
+  }
+  if (data.session) {
+    showDashboard(data.session.user);
+  } else {
+    showLogin();
+  }
+}
+
+$("loginForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  hideMessage();
+
+  const {data, error} = await client.auth.signInWithPassword({
+    email: $("email").value.trim(),
+    password: $("password").value
+  });
+
+  if (error) {
+    message("Login failed: " + error.message);
+    return;
+  }
+
+  showDashboard(data.user);
+});
+
+$("logoutBtn").addEventListener("click", async () => {
+  await client.auth.signOut();
+  showLogin();
+  message("You have logged out.");
+});
+
+function safeText(value) {
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&":"&amp;", "<":"&lt;", ">":"&gt;",
+    '"':"&quot;", "'":"&#39;"
+  })[c]);
+}
+
+async function loadProducts() {
+  $("productList").textContent = "Loading products...";
+
+  const {data, error} = await client
+    .from("products")
+    .select("*")
+    .order("created_at", {ascending:false});
+
+  if (error) {
+    $("productList").textContent = "Could not load products: " + error.message;
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    $("productList").textContent = "No products added yet.";
+    return;
+  }
+
+  $("productList").innerHTML = data.map(p => `
+    <div class="product">
+      ${p.image_url ? `<img src="${safeText(p.image_url)}" alt="">` : ""}
+      <h3>${safeText(p.name)}</h3>
+      <p>${safeText(p.category)} | ₹${Number(p.price).toLocaleString("en-IN")}</p>
+      <p>${safeText(p.description || "")}</p>
+      <p>Stock: ${Number(p.stock || 0)} | ${p.is_active ? "Active" : "Hidden"}</p>
+      <div class="actions">
+        <button type="button" data-edit="${safeText(p.id)}">Edit</button>
+        <button type="button" class="red" data-delete="${safeText(p.id)}">Delete</button>
+      </div>
+    </div>
+  `).join("");
+
+  $("productList").querySelectorAll("[data-edit]").forEach(button => {
+    button.addEventListener("click", () => {
+      const product = data.find(p => p.id === button.dataset.edit);
+      if (product) editProduct(product);
+    });
+  });
+
+  $("productList").querySelectorAll("[data-delete]").forEach(button => {
+    button.addEventListener("click", () => {
+      deleteProduct(button.dataset.delete);
+    });
   });
 }
-$("loginBtn").onclick=async()=>{const {error}=await sb.auth.signInWithPassword({email:$("email").value,password:$("password").value});$("loginMessage").textContent=error?error.message:"Login successful.";if(!error)loadDashboard();};
-$("logoutBtn").onclick=async()=>{await sb.auth.signOut();loadDashboard();};
-$("productForm").onsubmit=async e=>{
- e.preventDefault();$("formMessage").textContent="Uploading...";
- const file=$("photo").files[0];if(!file){$("formMessage").textContent="Choose a product photo.";return;}
- if(file.size>5*1024*1024){$("formMessage").textContent="Photo must be 5 MB or smaller.";return;}
- const ext=(file.name.split(".").pop()||"jpg").toLowerCase().replace(/[^a-z0-9]/g,"");
- const path=crypto.randomUUID()+"."+ext;
- const {error:upErr}=await sb.storage.from("product-images").upload(path,file,{upsert:false,contentType:file.type});
- if(upErr){$("formMessage").textContent=upErr.message;return;}
- const {data:urlData}=sb.storage.from("product-images").getPublicUrl(path);
- const {error}=await sb.from("products").insert({name:$("pname").value.trim(),category:$("pcat").value,price:Number($("price").value),sizes:$("sizes").value.trim(),image_url:urlData.publicUrl});
- if(error){$("formMessage").textContent=error.message;return;}
- $("productForm").reset();$("formMessage").textContent="Product published.";loadProducts("owner");
-};
-loadDashboard();
-</script></body></html>
+
+function editProduct(p) {
+  editingId = p.id;
+  editingImage = p.image_url || null;
+  $("name").value = p.name || "";
+  $("category").value = p.category || "";
+  $("price").value = p.price ?? "";
+  $("description").value = p.description || "";
+  $("stock").value = p.stock ?? 0;
+  $("photo").value = "";
+  $("formTitle").textContent = "Edit Product";
+  $("saveBtn").textContent = "Update Product";
+  $("cancelEdit").classList.remove("hidden");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function resetForm() {
+  editingId = null;
+  editingImage = null;
+  $("productForm").reset();
+  $("stock").value = 1;
+  $("formTitle").textContent = "Add New Product";
+  $("saveBtn").textContent = "Save Product";
+  $("cancelEdit").classList.add("hidden");
+}
+
+$("cancelEdit").addEventListener("click", resetForm);
+
+$("productForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  hideMessage();
+
+  if (!currentUser) {
+    message("Please log in first.");
+    return;
+  }
+
+  const name = $("name").value.trim();
+  const category = $("category").value;
+  const price = Number($("price").value);
+  const stock = Number($("stock").value);
+  const file = $("photo").files[0];
+
+  if (!name || !category || !Number.isFinite(price) || price < 0 ||
+      !Number.isInteger(stock) || stock < 0) {
+    message("Please check product details, price and stock.");
+    return;
+  }
+
+  if (!editingId && !file) {
+    message("Please select a product photo.");
+    return;
+  }
+
+  if (file && file.size > 5 * 1024 * 1024) {
+    message("Photo must be smaller than 5 MB.");
+    return;
+  }
+
+  if (file && !["image/jpeg","image/png","image/webp"].includes(file.type)) {
+    message("Please use JPG, PNG or WEBP photo.");
+    return;
+  }
+
+  $("saveBtn").disabled = true;
+  $("saveBtn").textContent = "Saving...";
+
+  try {
+    let imageUrl = editingImage;
+
+    if (file) {
+      const cleanName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+      const path = currentUser.id + "/" + Date.now() + "-" + cleanName;
+
+      const {error: uploadError} = await client.storage
+        .from("shirts")
+        .upload(path, file, {cacheControl:"3600", upsert:false});
+
+      if (uploadError) throw uploadError;
+
+      const {data: publicData} = client.storage
+        .from("shirts")
+        .getPublicUrl(path);
+
+      imageUrl = publicData.publicUrl;
+    }
+
+    const product = {
+      name,
+      category,
+      price,
+      description: $("description").value.trim(),
+      stock,
+      image_url: imageUrl,
+      is_active: true
+    };
+
+    let result;
+
+    if (editingId) {
+      result = await client.from("products")
+        .update(product).eq("id", editingId);
+    } else {
+      result = await client.from("products").insert(product);
+    }
+
+    if (result.error) throw result.error;
+
+    message(editingId ? "Product updated successfully!" : "Product added successfully!");
+    resetForm();
+    await loadProducts();
+
+  } catch (error) {
+    message("Could not save product: " + error.message);
+  } finally {
+    $("saveBtn").disabled = false;
+    $("saveBtn").textContent = editingId ? "Update Product" : "Save Product";
+  }
+});
+
+async function deleteProduct(id) {
+  if (!confirm("Are you sure you want to delete this product?")) return;
+
+  const {error} = await client.from("products").delete().eq("id", id);
+
+  if (error) {
+    message("Delete failed: " + error.message);
+    return;
+  }
+
+  message("Product deleted.");
+  await loadProducts();
+}
+
+client.auth.onAuthStateChange((event, session) => {
+  if (event === "SIGNED_OUT") showLogin();
+  if (event === "SIGNED_IN" && session) showDashboard(session.user);
+});
+
+checkSession();
+</script>
+</body>
+</html>
