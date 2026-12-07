@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8f5ef"><title>BHAVA FASHION | Udaipur</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script>
+<style>
+:root{--ink:#242018;--muted:#766f63;--gold:#98703a;--cream:#f8f5ef;--line:#e9e2d7}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,sans-serif;color:var(--ink)}
+a{text-decoration:none;color:inherit}.top{background:#2b261f;color:white;text-align:center;padding:9px;font-size:12px}
+nav{position:sticky;top:0;background:white;border-bottom:1px solid var(--line);z-index:5;padding:10px max(18px,calc((100% - 1120px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px}.brand img{width:52px;height:52px;border-radius:50%;object-fit:cover}.brand b{font: bold 19px Georgia;letter-spacing:1px}
+.links{display:flex;gap:18px;font-size:12px}.hero{background:var(--cream);padding:65px 20px}.hero-in{max-width:1120px;margin:auto;display:grid;grid-template-columns:1fr 300px;gap:30px;align-items:center}
+.hero h1{font:normal clamp(42px,6vw,68px)/1.05 Georgia;margin:15px 0}.hero p,.muted{color:var(--muted);line-height:1.7}.hero img{width:100%;border-radius:50%;mix-blend-mode:multiply}
+.wrap{max-width:1120px;margin:auto;padding:55px 20px}.eyebrow{color:var(--gold);letter-spacing:3px;font-size:11px;font-weight:bold}h2{font:normal 34px Georgia;margin:10px 0 25px}
+.categories{display:flex;gap:10px;flex-wrap:wrap}.cat{border:1px solid var(--line);background:var(--cream);padding:12px 16px;cursor:pointer}.cat.active,.cat:hover{border-color:var(--gold);background:#f0e8db}
+.tools{display:flex;gap:10px;margin:20px 0}.tools input{flex:1;min-width:0;padding:12px;border:1px solid var(--line)}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{border:1px solid var(--line)}.photo{height:220px;background:var(--cream)}.photo img{width:100%;height:100%;object-fit:cover}.info{padding:13px}.info small{color:var(--gold);letter-spacing:1px}.info h3{font:normal 19px Georgia;margin:8px 0}.price{font-weight:bold}.wa{display:block;text-align:center;background:#18864b;color:white;padding:12px;margin-top:12px;font-size:12px}
+.empty{background:var(--cream);padding:30px;text-align:center;color:var(--muted);grid-column:1/-1;line-height:1.7}
+.band{background:var(--cream)}.details{display:grid;grid-template-columns:1fr 1fr;gap:18px}.box{background:white;border:1px solid var(--line);padding:24px}.box p{color:var(--muted);line-height:1.8}.btn{display:inline-block;padding:12px 16px;background:var(--ink);color:white;margin:5px 5px 0 0;font-size:12px}
+footer{background:#2b261f;color:#eee8df;text-align:center;padding:25px;font-size:12px;line-height:1.8}
+@media(max-width:760px){.hero-in{grid-template-columns:1fr}.hero-in img{max-width:220px;margin:auto}.grid{grid-template-columns:repeat(2,1fr)}.details{grid-template-columns:1fr}.links{gap:9px;font-size:10px}}
+@media(max-width:430px){nav{padding:9px}.brand img{width:42px;height:42px}.brand b{font-size:15px}.links{gap:7px}.links a{font-size:9px}.photo{height:160px}.wrap{padding:42px 14px}}
+</style></head><body>
+<div class="top">BHAVA FASHION · UDAIPUR · STORE PICKUP AVAILABLE</div>
+<nav><a class="brand" href="#"><img src="bhava-logo.jpg" alt="BHAVA FASHION logo"><b>BHAVA FASHION</b></a><div class="links"><a href="#shop">SHOP</a><a href="#visit">VISIT US</a><a href="admin.html">STAFF LOGIN</a></div></nav>
+<section class="hero"><div class="hero-in"><div><div class="eyebrow">WELCOME TO BHAVA FASHION</div><h1>Find your style.<br>Make it yours.</h1><p>Explore clothing and accessories. Choose your favourites and contact us on WhatsApp to confirm availability and arrange store pickup.</p><a class="btn" href="#shop">EXPLORE COLLECTION ↗</a></div><img src="bhava-logo.jpg" alt="BHAVA FASHION emblem"></div></section>
+<section class="wrap" id="shop"><div class="eyebrow">OUR COLLECTION</div><h2>Shop Products</h2><div class="categories" id="cats"></div><div class="tools"><input id="search" placeholder="Search products..." aria-label="Search products"></div><div class="grid" id="products"><div class="empty">Loading collection…</div></div></section>
+<section class="band" id="visit"><div class="wrap details"><div class="box"><div class="eyebrow">FIND OUR STORE</div><h2>Visit Us</h2><p>Swagat Vatika ke just samne,<br>Sector 3, Udaipur, Rajasthan, India.</p><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Swagat+Vatika+Sector+3+Udaipur+Rajasthan">GET DIRECTIONS ↗</a></div>
+<div class="box"><div class="eyebrow">LET'S CONNECT</div><h2>Need Help?</h2><p>Ask us about product availability, sizes and prices. Orders are confirmed through WhatsApp. Store pickup only.</p><a class="btn" target="_blank" rel="noopener" href="https://wa.me/918440836048?text=Hello%20BHAVA%20FASHION%2C%20please%20share%20your%20latest%20collection.">WHATSAPP ↗</a><a class="btn" href="tel:+918440836048">CALL NOW</a></div></div></section>
+<footer>© <span id="year"></span> BHAVA FASHION · UDAIPUR<br>Clothing & Accessories · Store Pickup</footer>
+<script>
+const cats=["All","T-Shirts","Shirts","Jeans","Trousers","Goggles","Purses","Belts","Jackets"];let active="All",items=[];
+const root=document.getElementById("products");
+const configured=window.BHAVA_SUPABASE_URL&&!window.BHAVA_SUPABASE_URL.startsWith("YOUR_")&&window.BHAVA_SUPABASE_ANON_KEY&&!window.BHAVA_SUPABASE_ANON_KEY.startsWith("YOUR_");
+function drawCats(){document.getElementById("cats").innerHTML=cats.map(c=>`<button class="cat ${active===c?'active':''}" data-c="${c}">${c}</button>`).join("");document.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{active=b.dataset.c;drawCats();drawProducts()})}
+function drawProducts(){const q=document.getElementById("search").value.toLowerCase();const list=items.filter(p=>(active==="All"||p.category===active)&&(p.name+" "+p.category).toLowerCase().includes(q));if(!list.length){root.innerHTML='<div class="empty">No products to show right now.<br>Please visit our store or message us on WhatsApp for the latest collection.</div>';return}
+root.innerHTML=list.map(p=>{const msg=encodeURIComponent(`Hello BHAVA FASHION! I am interested in ${p.name} (${p.category}), priced at ₹${p.price}. Please confirm availability and store pickup details.`);return `<article class="card"><div class="photo"><img src="${p.image_url||'bhava-logo.jpg'}" alt="${p.name}"></div><div class="info"><small>${p.category}</small><h3>${p.name}</h3><div class="price">₹${p.price}</div><div class="muted">Sizes: ${p.sizes||"Please ask in store"}</div><a class="wa" target="_blank" rel="noopener" href="https://wa.me/918440836048?text=${msg}">ORDER ON WHATSAPP ↗</a></div></article>`}).join("")}
+document.getElementById("search").addEventListener("input",drawProducts);document.getElementById("year").textContent=new Date().getFullYear();drawCats();
+if(configured){const sb=window.supabase.createClient(window.BHAVA_SUPABASE_URL,window.BHAVA_SUPABASE_ANON_KEY);sb.from("products").select("id,name,category,price,sizes,image_url").eq("active",true).order("created_at",{ascending:false}).then(({data,error})=>{if(error){root.innerHTML='<div class="empty">The product catalogue is temporarily unavailable. Please contact the shop.</div>';return}items=data||[];drawProducts()})}else{root.innerHTML='<div class="empty">The online catalogue is being set up.<br>Please visit BHAVA FASHION in Udaipur or contact us on WhatsApp.</div>'}
+</script></body></html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BHAVA FASHION | Admin</title><link rel="stylesheet" href="styles.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script>
+<style>
+body{background:#f8f5ef}.admin{max-width:900px;margin:35px auto;padding:20px}.panel{background:white;border:1px solid #e8dfd1;padding:22px;margin:16px 0}
+input,select{width:100%;padding:12px;border:1px solid #ddd;margin:7px 0 14px;box-sizing:border-box}
+button,.button{padding:12px 17px;background:#29241d;color:white;border:0;cursor:pointer;text-decoration:none;display:inline-block}
+button.secondary{background:#eee8df;color:#29241d}.hidden{display:none}.muted{color:#756e63;font-size:14px}
+.productrow{display:flex;gap:14px;align-items:center;border-top:1px solid #eee;padding:12px 0}.productrow img{width:65px;height:65px;object-fit:cover;background:#eee}
+.notice{padding:12px;background:#f5efe4;margin:12px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.admin{padding:12px}}
+</style></head><body>
+<div class="admin">
+  <a href="index.html">← View customer website</a>
+  <h1>BHAVA FASHION</h1><p class="muted">Secure staff login</p>
+  <div id="setupWarning" class="notice hidden">Supabase setup is incomplete. Follow SETUP-GUIDE.txt first.</div>
+  <section id="loginBox" class="panel">
+    <h2>Staff Login</h2>
+    <label>Email</label><input id="email" type="email" autocomplete="username" placeholder="Your login email">
+    <label>Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Password">
+    <button id="loginBtn">Login</button><p id="loginMessage" class="muted"></p>
+    <p class="muted">Accounts are created by the website owner. Public sign-up is disabled.</p>
+  </section>
+  <section id="dashboard" class="hidden">
+    <div class="panel"><div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap">
+      <div><h2 id="welcome">Dashboard</h2><p id="roleText" class="muted"></p></div><button class="secondary" id="logoutBtn">Log out</button>
+    </div><div id="permissionNote" class="notice"></div></div>
+    <section id="ownerTools" class="panel hidden">
+      <h2>Add a Product</h2>
+      <form id="productForm">
+        <label>Product name</label><input id="pname" required maxlength="100" placeholder="e.g. Classic Fit Shirt">
+        <div class="grid"><div><label>Category</label><select id="pcat"><option>T-Shirts</option><option>Shirts</option><option>Jeans</option><option>Trousers</option><option>Goggles</option><option>Purses</option><option>Belts</option><option>Jackets</option></select></div>
+        <div><label>Price (₹)</label><input id="price" type="number" min="0" step="0.01" required placeholder="e.g. 799"></div></div>
+        <label>Sizes / details</label><input id="sizes" placeholder="e.g. M, L, XL">
+        <label>Product photo</label><input id="photo" type="file" accept="image/*" required>
+        <button type="submit">Upload & Publish Product</button><p id="formMessage" class="muted"></p>
+      </form>
+    </section>
+    <section class="panel"><h2>Product Catalogue</h2><p class="muted">Owner can manage products. Developer login is view-only.</p><div id="staffProducts"></div></section>
+  </section>
+</div>
+<script>
+const configured = window.BHAVA_SUPABASE_URL && !window.BHAVA_SUPABASE_URL.startsWith("YOUR_") &&
+  window.BHAVA_SUPABASE_ANON_KEY && !window.BHAVA_SUPABASE_ANON_KEY.startsWith("YOUR_");
+const warning=document.getElementById("setupWarning");
+if(!configured){warning.classList.remove("hidden");document.getElementById("loginBtn").disabled=true;}
+let sb = configured ? window.supabase.createClient(window.BHAVA_SUPABASE_URL,window.BHAVA_SUPABASE_ANON_KEY) : null;
+const $=id=>document.getElementById(id);
+async function loadDashboard(){
+  if(!sb)return;
+  const {data:{session}}=await sb.auth.getSession();
+  if(!session){$("loginBox").classList.remove("hidden");$("dashboard").classList.add("hidden");return;}
+  const {data:profile,error}=await sb.from("profiles").select("full_name,role").eq("id",session.user.id).single();
+  if(error||!profile){$("loginMessage").textContent="No staff profile found. Ask the owner to assign your account role.";await sb.auth.signOut();return;}
+  $("loginBox").classList.add("hidden");$("dashboard").classList.remove("hidden");
+  $("welcome").textContent="Welcome, "+profile.full_name;
+  $("roleText").textContent="Signed in as: "+profile.role.toUpperCase();
+  $("permissionNote").textContent=profile.role==="owner"?"Owner access: you can add and remove products and set prices.":"Developer access: view-only dashboard. Product and pricing changes are reserved for the shop owner.";
+  $("ownerTools").classList.toggle("hidden",profile.role!=="owner");
+  await loadProducts(profile.role);
+}
+async function loadProducts(role){
+  const {data,error}=await sb.from("products").select("*").order("created_at",{ascending:false});
+  if(error){$("staffProducts").textContent=error.message;return;}
+  $("staffProducts").innerHTML=data.length?"":"No products added yet.";
+  (data||[]).forEach(p=>{
+    const row=document.createElement("div");row.className="productrow";
+    const img=document.createElement("img");img.src=p.image_url||"";img.alt=p.name;
+    const info=document.createElement("div");info.style.flex="1";
+    const title=document.createElement("strong");title.textContent=p.name;
+    const detail=document.createElement("div");detail.className="muted";detail.textContent=p.category+" · ₹"+p.price+" · "+(p.active?"Visible":"Hidden");
+    info.append(title,detail);row.append(img,info);
+    if(role==="owner"){
+      const del=document.createElement("button");del.className="secondary";del.textContent="Delete";
+      del.onclick=async()=>{if(!confirm("Delete "+p.name+"?"))return;const {error}=await sb.from("products").delete().eq("id",p.id);if(error)alert(error.message);else loadProducts(role);};
+      row.append(del);
+    }
+    $("staffProducts").append(row);
+  });
+}
+$("loginBtn").onclick=async()=>{const {error}=await sb.auth.signInWithPassword({email:$("email").value,password:$("password").value});$("loginMessage").textContent=error?error.message:"Login successful.";if(!error)loadDashboard();};
+$("logoutBtn").onclick=async()=>{await sb.auth.signOut();loadDashboard();};
+$("productForm").onsubmit=async e=>{
+ e.preventDefault();$("formMessage").textContent="Uploading...";
+ const file=$("photo").files[0];if(!file){$("formMessage").textContent="Choose a product photo.";return;}
+ if(file.size>5*1024*1024){$("formMessage").textContent="Photo must be 5 MB or smaller.";return;}
+ const ext=(file.name.split(".").pop()||"jpg").toLowerCase().replace(/[^a-z0-9]/g,"");
+ const path=crypto.randomUUID()+"."+ext;
+ const {error:upErr}=await sb.storage.from("product-images").upload(path,file,{upsert:false,contentType:file.type});
+ if(upErr){$("formMessage").textContent=upErr.message;return;}
+ const {data:urlData}=sb.storage.from("product-images").getPublicUrl(path);
+ const {error}=await sb.from("products").insert({name:$("pname").value.trim(),category:$("pcat").value,price:Number($("price").value),sizes:$("sizes").value.trim(),image_url:urlData.publicUrl});
+ if(error){$("formMessage").textContent=error.message;return;}
+ $("productForm").reset();$("formMessage").textContent="Product published.";loadProducts("owner");
+};
+loadDashboard();
+</script></body></html>
