@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -10,195 +11,38 @@
 <script src="supabase-config.js"></script>
 
 <style>
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  background: #f4f4f4;
-  color: #222;
-  font-family: Arial, sans-serif;
-}
-
-header {
-  background: #171717;
-  color: white;
-  text-align: center;
-  padding: 22px 15px;
-}
-
-header h1 {
-  margin: 0;
-  font-size: 25px;
-  letter-spacing: 1px;
-}
-
-header p {
-  margin: 7px 0 0;
-  color: #ddd;
-}
-
-.container {
-  width: 100%;
-  max-width: 760px;
-  margin: 22px auto;
-  padding: 0 14px;
-}
-
-.card {
-  background: white;
-  padding: 20px;
-  border-radius: 10px;
-  margin-bottom: 18px;
-  box-shadow: 0 2px 10px #00000010;
-}
-
-h2 {
-  font-size: 20px;
-  margin: 0 0 16px;
-}
-
-label {
-  display: block;
-  font-size: 14px;
-  font-weight: bold;
-  margin-top: 12px;
-}
-
-input, select, textarea {
-  display: block;
-  width: 100%;
-  padding: 12px;
-  margin-top: 7px;
-  border: 1px solid #ccc;
-  border-radius: 6px;
-  font-size: 15px;
-  background: white;
-}
-
-textarea {
-  resize: vertical;
-}
-
-button {
-  border: 0;
-  border-radius: 6px;
-  padding: 12px 16px;
-  background: #171717;
-  color: white;
-  font-size: 15px;
-  cursor: pointer;
-}
-
-button:disabled {
-  opacity: .55;
-  cursor: not-allowed;
-}
-
-.primary {
-  background: #168b48;
-}
-
-.danger {
-  background: #b52b2b;
-}
-
-.secondary {
-  background: #666;
-}
-
-.full {
-  width: 100%;
-  margin-top: 16px;
-}
-
-.hidden {
-  display: none !important;
-}
-
-.small {
-  color: #666;
-  font-size: 13px;
-  line-height: 1.5;
-}
-
-#message {
-  padding: 12px;
-  margin-bottom: 16px;
-  border-radius: 7px;
-  background: #eee;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-  font-size: 14px;
-}
-
-#message.success {
-  background: #e4f5e9;
-  color: #176b35;
-}
-
-#message.error {
-  background: #fde8e8;
-  color: #a32222;
-}
-
-.product {
-  border: 1px solid #ddd;
-  border-radius: 9px;
-  padding: 13px;
-  margin: 13px 0;
-  overflow: hidden;
-}
-
-.product img {
-  display: block;
-  width: 100%;
-  height: 190px;
-  object-fit: contain;
-  background: #f2f2f2;
-  border-radius: 6px;
-}
-
-.product h3 {
-  margin: 12px 0 7px;
-  font-size: 17px;
-}
-
-.product p {
-  font-size: 14px;
-  line-height: 1.5;
-  overflow-wrap: anywhere;
-}
-
-.actions {
-  display: flex;
-  gap: 9px;
-  margin-top: 12px;
-}
-
-.actions button {
-  flex: 1;
-}
-
-.preview {
-  width: 100%;
-  max-height: 200px;
-  object-fit: contain;
-  background: #f2f2f2;
-  border-radius: 7px;
-  margin-top: 10px;
-}
-
-@media(max-width: 420px) {
-  .card {
-    padding: 15px;
-  }
-
-  .actions button {
-    padding: 11px 8px;
-    font-size: 13px;
-  }
+*{box-sizing:border-box}
+body{margin:0;background:#f4f4f4;color:#222;font-family:Arial,sans-serif}
+header{background:#171717;color:white;text-align:center;padding:22px 15px}
+header h1{margin:0;font-size:25px}
+header p{margin:7px 0 0;color:#ddd}
+.container{max-width:760px;margin:22px auto;padding:0 14px}
+.card{background:white;padding:20px;border-radius:10px;margin-bottom:18px;box-shadow:0 2px 10px #00000010}
+h2{font-size:20px;margin:0 0 16px}
+label{display:block;font-size:14px;font-weight:bold;margin-top:12px}
+input,select,textarea{display:block;width:100%;padding:12px;margin-top:7px;border:1px solid #ccc;border-radius:6px;font-size:15px;background:white}
+textarea{resize:vertical}
+button{border:0;border-radius:6px;padding:12px 16px;background:#171717;color:white;font-size:15px;cursor:pointer}
+button:disabled{opacity:.55;cursor:not-allowed}
+.primary{background:#168b48}
+.danger{background:#b52b2b}
+.secondary{background:#666}
+.full{width:100%;margin-top:16px}
+.hidden{display:none!important}
+.small{color:#666;font-size:13px;line-height:1.5}
+#message{padding:12px;margin-bottom:16px;border-radius:7px;background:#eee;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}
+#message.success{background:#e4f5e9;color:#176b35}
+#message.error{background:#fde8e8;color:#a32222}
+.product{border:1px solid #ddd;border-radius:9px;padding:13px;margin:13px 0;overflow:hidden}
+.product img{display:block;width:100%;height:190px;object-fit:contain;background:#f2f2f2;border-radius:6px}
+.product h3{margin:12px 0 7px;font-size:17px}
+.product p{font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+.actions{display:flex;gap:9px;margin-top:12px}
+.actions button{flex:1}
+.preview{width:100%;max-height:200px;object-fit:contain;background:#f2f2f2;border-radius:7px;margin-top:10px}
+@media(max-width:420px){
+.card{padding:15px}
+.actions button{padding:11px 8px;font-size:13px}
 }
 </style>
 </head>
@@ -206,159 +50,97 @@ button:disabled {
 <body>
 
 <header>
-  <h1>BHAVA FASHION</h1>
-  <p>Admin Dashboard</p>
+<h1>BHAVA FASHION</h1>
+<p>Admin Dashboard</p>
 </header>
 
 <main class="container">
 
-  <div id="message" class="hidden"></div>
+<div id="message" class="hidden"></div>
 
-  <section class="card" id="loginBox">
-    <h2>Admin Login</h2>
+<section class="card" id="loginBox">
+<h2>Admin Login</h2>
 
-    <form id="loginForm">
-      <label for="email">Email</label>
-      <input
-        id="email"
-        type="email"
-        required
-        autocomplete="username"
-        placeholder="Your admin email"
-      >
+<form id="loginForm">
+<label for="email">Email</label>
+<input id="email" type="email" required autocomplete="username" placeholder="Your admin email">
 
-      <label for="password">Password</label>
-      <input
-        id="password"
-        type="password"
-        required
-        autocomplete="current-password"
-        placeholder="Your password"
-      >
+<label for="password">Password</label>
+<input id="password" type="password" required autocomplete="current-password" placeholder="Your password">
 
-      <button class="primary full" id="loginBtn" type="submit">
-        Login
-      </button>
-    </form>
+<button class="primary full" id="loginBtn" type="submit">Login</button>
+</form>
 
-    <p class="small">
-      Login using your authorized Supabase account.
-    </p>
-  </section>
+<p class="small">Login using your authorized Supabase account.</p>
+</section>
 
-  <section id="dashboard" class="hidden">
+<section id="dashboard" class="hidden">
 
-    <div class="card">
-      <h2>Admin Dashboard</h2>
-      <p id="adminEmail" class="small"></p>
-      <button id="logoutBtn" class="danger" type="button">
-        Logout
-      </button>
-    </div>
+<div class="card">
+<h2>Admin Dashboard</h2>
+<p id="adminEmail" class="small"></p>
+<button id="logoutBtn" class="danger" type="button">Logout</button>
+</div>
 
-    <div class="card">
-      <h2 id="formTitle">Add New Product</h2>
+<div class="card">
+<h2 id="formTitle">Add New Product</h2>
 
-      <form id="productForm">
+<form id="productForm">
 
-        <label for="name">Product Name</label>
-        <input
-          id="name"
-          type="text"
-          maxlength="100"
-          required
-          placeholder="Example: Cotton T-Shirt"
-        >
+<label for="name">Product Name</label>
+<input id="name" type="text" maxlength="100" required placeholder="Example: Cotton T-Shirt">
 
-        <label for="category">Category</label>
-        <select id="category" required>
-          <option value="">Select Category</option>
-          <option value="T-Shirts">T-Shirts</option>
-          <option value="Shirts">Shirts</option>
-          <option value="Jeans">Jeans</option>
-          <option value="Trousers">Trousers</option>
-          <option value="Jackets">Jackets</option>
-          <option value="Goggles">Goggles</option>
-          <option value="Purses">Purses</option>
-          <option value="Belts">Belts</option>
-        </select>
+<label for="category">Category</label>
+<select id="category" required>
+<option value="">Select Category</option>
+<option value="T-Shirts">T-Shirts</option>
+<option value="Shirts">Shirts</option>
+<option value="Jeans">Jeans</option>
+<option value="Trousers">Trousers</option>
+<option value="Jackets">Jackets</option>
+<option value="Goggles">Goggles</option>
+<option value="Purses">Purses</option>
+<option value="Belts">Belts</option>
+</select>
 
-        <label for="price">Price (₹)</label>
-        <input
-          id="price"
-          type="number"
-          min="0"
-          step="0.01"
-          required
-          placeholder="Enter price"
-        >
+<label for="price">Price (₹)</label>
+<input id="price" type="number" min="0" step="0.01" required placeholder="Enter price">
 
-        <label for="description">Description</label>
-        <textarea
-          id="description"
-          rows="3"
-          maxlength="1000"
-          placeholder="Product details"
-        ></textarea>
+<label for="description">Description</label>
+<textarea id="description" rows="3" maxlength="1000" placeholder="Product details"></textarea>
 
-        <label for="stock">Stock Quantity</label>
-        <input
-          id="stock"
-          type="number"
-          min="0"
-          step="1"
-          value="1"
-          required
-        >
+<label for="stock">Stock Quantity</label>
+<input id="stock" type="number" min="0" step="1" value="1" required>
 
-        <label for="photo">Product Photo</label>
-        <input
-          id="photo"
-          type="file"
-          accept="image/jpeg,image/png,image/webp"
-        >
+<label for="photo">Product Photo</label>
+<input id="photo" type="file" accept="image/jpeg,image/png,image/webp">
 
-        <img id="imagePreview" class="preview hidden" alt="Selected product photo">
+<img id="imagePreview" class="preview hidden" alt="Product preview">
 
-        <p class="small">
-          Maximum photo size: 5 MB.
-          JPG, PNG and WEBP are supported.
-          A photo is required when adding a new product.
-        </p>
+<p class="small">
+Maximum photo size: 5 MB. JPG, PNG and WEBP supported.
+A photo is required when adding a new product.
+</p>
 
-        <button
-          class="primary full"
-          id="saveBtn"
-          type="submit"
-        >
-          Save Product
-        </button>
+<button class="primary full" id="saveBtn" type="submit">Save Product</button>
 
-        <button
-          class="secondary full hidden"
-          id="cancelEdit"
-          type="button"
-        >
-          Cancel Edit
-        </button>
+<button class="secondary full hidden" id="cancelEdit" type="button">Cancel Edit</button>
 
-      </form>
-    </div>
+</form>
+</div>
 
-    <div class="card">
-      <h2>Your Products</h2>
-      <div id="productList">Loading products...</div>
-    </div>
+<div class="card">
+<h2>Your Products</h2>
+<div id="productList">Loading products...</div>
+</div>
 
-  </section>
+</section>
 </main>
 
 <script>
 "use strict";
 
-// ========================================
-// 1. SUPABASE INITIALIZATION
-// ========================================
+// SUPABASE INITIALIZATION
 
 const $ = id => document.getElementById(id);
 
@@ -369,544 +151,442 @@ let editingImage = null;
 let productsCache = [];
 let previewUrl = null;
 
-function showMessage(text, type = "info") {
-  const box = $("message");
+const BUCKET_NAME = "Shirts";
 
-  box.textContent = text;
-  box.className = "";
-
-  if (type === "success") {
-    box.classList.add("success");
-  } else if (type === "error") {
-    box.classList.add("error");
-  }
+function showMessage(text,type="info"){
+const box=$("message");
+box.textContent=text;
+box.className="";
+if(type==="success") box.classList.add("success");
+if(type==="error") box.classList.add("error");
 }
 
-function hideMessage() {
-  $("message").className = "hidden";
-  $("message").textContent = "";
+function hideMessage(){
+$("message").className="hidden";
+$("message").textContent="";
 }
 
-function initializeSupabase() {
-  if (!window.supabase ||
-      typeof window.supabase.createClient !== "function") {
-    throw new Error("Supabase library could not be loaded.");
-  }
-
-  if (!window.BHAVA_SUPABASE_CONFIG_READY ||
-      !window.BHAVA_SUPABASE_URL ||
-      !window.BHAVA_SUPABASE_ANON_KEY) {
-    throw new Error("Please check supabase-config.js configuration.");
-  }
-
-  client = window.supabase.createClient(
-    window.BHAVA_SUPABASE_URL,
-    window.BHAVA_SUPABASE_ANON_KEY
-  );
+function initializeSupabase(){
+if(!window.supabase || !window.supabase.createClient){
+throw new Error("Supabase library could not be loaded.");
 }
 
-// ========================================
-// 2. LOGIN AND SESSION
-// ========================================
-
-function showLogin() {
-  currentUser = null;
-
-  $("loginBox").classList.remove("hidden");
-  $("dashboard").classList.add("hidden");
-  $("loginBtn").disabled = false;
-  $("loginBtn").textContent = "Login";
+if(!window.BHAVA_SUPABASE_CONFIG_READY ||
+!window.BHAVA_SUPABASE_URL ||
+!window.BHAVA_SUPABASE_ANON_KEY){
+throw new Error("Check supabase-config.js configuration.");
 }
 
-async function showDashboard(user) {
-  currentUser = user;
-
-  $("loginBox").classList.add("hidden");
-  $("dashboard").classList.remove("hidden");
-
-  $("adminEmail").textContent =
-    "Logged in as: " + (user.email || "Admin");
-
-  await loadProducts();
+client=window.supabase.createClient(
+window.BHAVA_SUPABASE_URL,
+window.BHAVA_SUPABASE_ANON_KEY
+);
 }
 
-$("loginForm").addEventListener("submit", async event => {
-  event.preventDefault();
-  hideMessage();
+// LOGIN
 
-  if (!client) {
-    showMessage("Supabase is not initialized.", "error");
-    return;
-  }
+function showLogin(){
+currentUser=null;
+$("loginBox").classList.remove("hidden");
+$("dashboard").classList.add("hidden");
+}
 
-  $("loginBtn").disabled = true;
-  $("loginBtn").textContent = "Logging in...";
+async function showDashboard(user){
+currentUser=user;
+$("loginBox").classList.add("hidden");
+$("dashboard").classList.remove("hidden");
+$("adminEmail").textContent="Logged in as: "+(user.email||"Admin");
+await loadProducts();
+}
 
-  try {
-    const { data, error } = await client.auth.signInWithPassword({
-      email: $("email").value.trim(),
-      password: $("password").value
-    });
+$("loginForm").addEventListener("submit",async event=>{
+event.preventDefault();
+hideMessage();
 
-    if (error) throw error;
+$("loginBtn").disabled=true;
+$("loginBtn").textContent="Logging in...";
 
-    if (!data.user) {
-      throw new Error("User account was not returned.");
-    }
-
-    await showDashboard(data.user);
-    showMessage("Login successful.", "success");
-
-  } catch (error) {
-    showMessage("Login failed: " + error.message, "error");
-
-  } finally {
-    $("loginBtn").disabled = false;
-    $("loginBtn").textContent = "Login";
-  }
+try{
+const {data,error}=await client.auth.signInWithPassword({
+email:$("email").value.trim(),
+password:$("password").value
 });
 
-$("logoutBtn").addEventListener("click", async () => {
-  if (!client) return;
+if(error) throw error;
+if(!data.user) throw new Error("User account not found.");
 
-  $("logoutBtn").disabled = true;
+await showDashboard(data.user);
+showMessage("Login successful.","success");
 
-  try {
-    const { error } = await client.auth.signOut();
-
-    if (error) throw error;
-
-    showLogin();
-    resetForm();
-    $("productList").textContent = "";
-    showMessage("You have logged out.", "success");
-
-  } catch (error) {
-    showMessage("Logout failed: " + error.message, "error");
-
-  } finally {
-    $("logoutBtn").disabled = false;
-  }
+}catch(error){
+showMessage("Login failed: "+error.message,"error");
+}finally{
+$("loginBtn").disabled=false;
+$("loginBtn").textContent="Login";
+}
 });
 
-// ========================================
-// 3. PRODUCT LIST
-// ========================================
+// LOGOUT
 
-async function loadProducts() {
-  if (!client || !currentUser) return;
+$("logoutBtn").addEventListener("click",async()=>{
+$("logoutBtn").disabled=true;
 
-  $("productList").textContent = "Loading products...";
+try{
+const {error}=await client.auth.signOut();
+if(error) throw error;
 
-  try {
-    const { data, error } = await client
-      .from("products")
-      .select("*")
-      .order("created_at", { ascending: false });
+resetForm();
+$("productList").textContent="";
+showLogin();
+showMessage("You have logged out.","success");
 
-    if (error) throw error;
-
-    productsCache = data || [];
-
-    renderProducts();
-
-  } catch (error) {
-    $("productList").textContent =
-      "Could not load products: " + error.message;
-  }
+}catch(error){
+showMessage("Logout failed: "+error.message,"error");
+}finally{
+$("logoutBtn").disabled=false;
 }
-
-function safeText(value) {
-  return String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
-  })[char]);
-}
-
-function safeImageUrl(value) {
-  if (!value) return "";
-
-  try {
-    const url = new URL(value);
-
-    if (url.protocol !== "https:" && url.protocol !== "http:") {
-      return "";
-    }
-
-    return url.href;
-  } catch {
-    return "";
-  }
-}
-
-function renderProducts() {
-  const list = $("productList");
-
-  if (!productsCache.length) {
-    list.textContent = "No products added yet.";
-    return;
-  }
-
-  list.innerHTML = productsCache.map(product => {
-    const imageUrl = safeImageUrl(product.image_url);
-    const price = Number(product.price);
-    const priceText = Number.isFinite(price)
-      ? "₹" + price.toLocaleString("en-IN")
-      : "Price unavailable";
-
-    return `
-      <article class="product">
-
-        ${
-          imageUrl
-          ? `<img src="${safeText(imageUrl)}"
-                  alt="${safeText(product.name)}"
-                  loading="lazy">`
-          : `<div class="small">No product image</div>`
-        }
-
-        <h3>${safeText(product.name)}</h3>
-
-        <p>
-          ${safeText(product.category)}
-          | <b>${safeText(priceText)}</b>
-        </p>
-
-        <p>${safeText(product.description || "")}</p>
-
-        <p>
-          Stock: ${Number(product.stock || 0)}
-          | ${product.is_active ? "Active" : "Hidden"}
-        </p>
-
-        <div class="actions">
-          <button type="button" data-edit="${safeText(product.id)}">
-            Edit
-          </button>
-
-          <button
-            type="button"
-            class="danger"
-            data-delete="${safeText(product.id)}"
-          >
-            Delete
-          </button>
-        </div>
-
-      </article>
-    `;
-  }).join("");
-}
-
-// ========================================
-// 4. EDIT PRODUCT
-// ========================================
-
-function editProduct(product) {
-  editingId = product.id;
-  editingImage = product.image_url || null;
-
-  $("name").value = product.name || "";
-  $("category").value = product.category || "";
-  $("price").value = product.price ?? "";
-  $("description").value = product.description || "";
-  $("stock").value = product.stock ?? 0;
-  $("photo").value = "";
-
-  $("formTitle").textContent = "Edit Product";
-  $("saveBtn").textContent = "Update Product";
-
-  $("cancelEdit").classList.remove("hidden");
-
-  if (editingImage) {
-    $("imagePreview").src = safeImageUrl(editingImage);
-    $("imagePreview").classList.remove("hidden");
-  } else {
-    $("imagePreview").classList.add("hidden");
-  }
-
-  hideMessage();
-
-  window.scrollTo({
-    top: 0,
-    behavior: "smooth"
-  });
-}
-
-function clearPreview() {
-  if (previewUrl) {
-    URL.revokeObjectURL(previewUrl);
-    previewUrl = null;
-  }
-
-  $("imagePreview").removeAttribute("src");
-  $("imagePreview").classList.add("hidden");
-}
-
-function resetForm() {
-  editingId = null;
-  editingImage = null;
-
-  $("productForm").reset();
-  $("stock").value = 1;
-
-  $("formTitle").textContent = "Add New Product";
-  $("saveBtn").textContent = "Save Product";
-
-  $("cancelEdit").classList.add("hidden");
-
-  clearPreview();
-}
-
-$("cancelEdit").addEventListener("click", resetForm);
-
-$("photo").addEventListener("change", () => {
-  clearPreview();
-
-  const file = $("photo").files[0];
-
-  if (!file) {
-    if (editingImage) {
-      $("imagePreview").src = safeImageUrl(editingImage);
-      $("imagePreview").classList.remove("hidden");
-    }
-    return;
-  }
-
-  previewUrl = URL.createObjectURL(file);
-
-  $("imagePreview").src = previewUrl;
-  $("imagePreview").classList.remove("hidden");
 });
 
-// ========================================
-// 5. ADD AND UPDATE PRODUCT
-// ========================================
+// PRODUCT LIST
 
-$("productForm").addEventListener("submit", async event => {
-  event.preventDefault();
-  hideMessage();
+async function loadProducts(){
+if(!client||!currentUser) return;
 
-  if (!client || !currentUser) {
-    showMessage("Please log in first.", "error");
-    return;
-  }
+$("productList").textContent="Loading products...";
 
-  const name = $("name").value.trim();
-  const category = $("category").value;
-  const price = Number($("price").value);
-  const stock = Number($("stock").value);
-  const description = $("description").value.trim();
-  const file = $("photo").files[0];
+try{
+const {data,error}=await client
+.from("products")
+.select("*")
+.order("created_at",{ascending:false});
 
-  if (!name || !category ||
-      !Number.isFinite(price) || price < 0 ||
-      !Number.isInteger(stock) || stock < 0) {
-    showMessage("Please check all product details.", "error");
-    return;
-  }
+if(error) throw error;
 
-  if (!editingId && !file) {
-    showMessage("Please select a product photo.", "error");
-    return;
-  }
+productsCache=data||[];
+renderProducts();
 
-  if (file && file.size > 5 * 1024 * 1024) {
-    showMessage("Photo must be smaller than 5 MB.", "error");
-    return;
-  }
-
-  if (file &&
-      !["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
-    showMessage("Only JPG, PNG and WEBP images are supported.", "error");
-    return;
-  }
-
-  const wasEditing = Boolean(editingId);
-
-  $("saveBtn").disabled = true;
-  $("saveBtn").textContent = "Saving...";
-
-  try {
-    let imageUrl = editingImage;
-
-    // Upload new product image when selected.
-    if (file) {
-      const extension = file.type === "image/png"
-        ? "png"
-        : file.type === "image/webp"
-          ? "webp"
-          : "jpg";
-
-      const path =
-        currentUser.id + "/" +
-        Date.now() + "-" +
-        Math.random().toString(36).slice(2, 9) +
-        "." + extension;
-
-      const { error: uploadError } = await client.storage
-        .from("shirts")
-        .upload(path, file, {
-          cacheControl: "3600",
-          upsert: false,
-          contentType: file.type
-        });
-
-      if (uploadError) throw uploadError;
-
-      const { data: publicData } = client.storage
-        .from("shirts")
-        .getPublicUrl(path);
-
-      imageUrl = publicData.publicUrl;
-    }
-
-    const productData = {
-      name: name,
-      category: category,
-      price: price,
-      description: description,
-      stock: stock,
-      image_url: imageUrl,
-      is_active: true
-    };
-
-    let result;
-
-    if (editingId) {
-      result = await client
-        .from("products")
-        .update(productData)
-        .eq("id", editingId);
-
-    } else {
-      result = await client
-        .from("products")
-        .insert(productData);
-    }
-
-    if (result.error) throw result.error;
-
-    resetForm();
-
-    showMessage(
-      wasEditing
-        ? "Product updated successfully!"
-        : "Product added successfully!",
-      "success"
-    );
-
-    await loadProducts();
-
-  } catch (error) {
-    showMessage(
-      "Could not save product: " + error.message,
-      "error"
-    );
-
-  } finally {
-    $("saveBtn").disabled = false;
-    $("saveBtn").textContent = editingId
-      ? "Update Product"
-      : "Save Product";
-  }
-});
-
-// ========================================
-// 6. EDIT AND DELETE BUTTONS
-// ========================================
-
-$("productList").addEventListener("click", async event => {
-  const editButton = event.target.closest("[data-edit]");
-  const deleteButton = event.target.closest("[data-delete]");
-
-  if (editButton) {
-    const product = productsCache.find(
-      item => String(item.id) === editButton.dataset.edit
-    );
-
-    if (product) editProduct(product);
-  }
-
-  if (deleteButton) {
-    await deleteProduct(deleteButton.dataset.delete);
-  }
-});
-
-// ========================================
-// 7. DELETE PRODUCT
-// ========================================
-
-async function deleteProduct(id) {
-  if (!client || !currentUser) return;
-
-  const confirmed = window.confirm(
-    "Are you sure you want to permanently delete this product?"
-  );
-
-  if (!confirmed) return;
-
-  hideMessage();
-
-  try {
-    const { error } = await client
-      .from("products")
-      .delete()
-      .eq("id", id);
-
-    if (error) throw error;
-
-    if (String(editingId) === String(id)) {
-      resetForm();
-    }
-
-    showMessage("Product deleted successfully.", "success");
-
-    await loadProducts();
-
-  } catch (error) {
-    showMessage(
-      "Delete failed: " + error.message,
-      "error"
-    );
-  }
+}catch(error){
+$("productList").textContent="Could not load products: "+error.message;
+}
 }
 
-// ========================================
-// 8. INITIALIZE APPLICATION
-// ========================================
+function safeText(value){
+return String(value??"").replace(/[&<>"']/g,char=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+})[char]);
+}
 
-async function startAdmin() {
-  try {
-    initializeSupabase();
+function safeImageUrl(value){
+if(!value) return "";
+try{
+const url=new URL(value);
+if(url.protocol!=="https:"&&url.protocol!=="http:") return "";
+return url.href;
+}catch{
+return "";
+}
+}
 
-    const { data, error } = await client.auth.getSession();
+function renderProducts(){
+const list=$("productList");
 
-    if (error) throw error;
+if(!productsCache.length){
+list.textContent="No products added yet.";
+return;
+}
 
-    if (data.session && data.session.user) {
-      await showDashboard(data.session.user);
-    } else {
-      showLogin();
-    }
+list.innerHTML=productsCache.map(product=>{
+const imageUrl=safeImageUrl(product.image_url);
+const price=Number(product.price);
+const priceText=Number.isFinite(price)
+?"₹"+price.toLocaleString("en-IN")
+:"Price unavailable";
 
-  } catch (error) {
-    showLogin();
+return `
+<article class="product">
 
-    showMessage(
-      "Initialization error: " + error.message,
-      "error"
-    );
-  }
+${imageUrl
+?`<img src="${safeText(imageUrl)}" alt="${safeText(product.name)}" loading="lazy">`
+:`<div class="small">No product image</div>`}
+
+<h3>${safeText(product.name)}</h3>
+
+<p>${safeText(product.category)} | <b>${safeText(priceText)}</b></p>
+
+<p>${safeText(product.description||"")}</p>
+
+<p>Stock: ${Number(product.stock||0)} | ${product.is_active?"Active":"Hidden"}</p>
+
+<div class="actions">
+<button type="button" data-edit="${safeText(product.id)}">Edit</button>
+<button type="button" class="danger" data-delete="${safeText(product.id)}">Delete</button>
+</div>
+
+</article>`;
+}).join("");
+}
+
+// IMAGE PREVIEW
+
+function clearPreview(){
+if(previewUrl){
+URL.revokeObjectURL(previewUrl);
+previewUrl=null;
+}
+$("imagePreview").removeAttribute("src");
+$("imagePreview").classList.add("hidden");
+}
+
+$("photo").addEventListener("change",()=>{
+clearPreview();
+
+const file=$("photo").files[0];
+
+if(!file){
+if(editingImage){
+$("imagePreview").src=safeImageUrl(editingImage);
+$("imagePreview").classList.remove("hidden");
+}
+return;
+}
+
+previewUrl=URL.createObjectURL(file);
+$("imagePreview").src=previewUrl;
+$("imagePreview").classList.remove("hidden");
+});
+
+// EDIT PRODUCT
+
+function editProduct(product){
+editingId=product.id;
+editingImage=product.image_url||null;
+
+$("name").value=product.name||"";
+$("category").value=product.category||"";
+$("price").value=product.price??"";
+$("description").value=product.description||"";
+$("stock").value=product.stock??0;
+$("photo").value="";
+
+$("formTitle").textContent="Edit Product";
+$("saveBtn").textContent="Update Product";
+$("cancelEdit").classList.remove("hidden");
+
+clearPreview();
+
+if(editingImage){
+$("imagePreview").src=safeImageUrl(editingImage);
+$("imagePreview").classList.remove("hidden");
+}
+
+hideMessage();
+window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function resetForm(){
+editingId=null;
+editingImage=null;
+
+$("productForm").reset();
+$("stock").value=1;
+
+$("formTitle").textContent="Add New Product";
+$("saveBtn").textContent="Save Product";
+$("cancelEdit").classList.add("hidden");
+
+clearPreview();
+}
+
+$("cancelEdit").addEventListener("click",resetForm);
+
+// ADD / UPDATE PRODUCT
+
+$("productForm").addEventListener("submit",async event=>{
+event.preventDefault();
+hideMessage();
+
+if(!client||!currentUser){
+showMessage("Please log in first.","error");
+return;
+}
+
+const name=$("name").value.trim();
+const category=$("category").value;
+const price=Number($("price").value);
+const stock=Number($("stock").value);
+const description=$("description").value.trim();
+const file=$("photo").files[0];
+
+if(!name||!category||
+!Number.isFinite(price)||price<0||
+!Number.isInteger(stock)||stock<0){
+showMessage("Please check all product details.","error");
+return;
+}
+
+if(!editingId&&!file){
+showMessage("Please select a product photo.","error");
+return;
+}
+
+if(file&&file.size>5*1024*1024){
+showMessage("Photo must be smaller than 5 MB.","error");
+return;
+}
+
+if(file&&!["image/jpeg","image/png","image/webp"].includes(file.type)){
+showMessage("Only JPG, PNG and WEBP images are supported.","error");
+return;
+}
+
+const wasEditing=Boolean(editingId);
+
+$("saveBtn").disabled=true;
+$("saveBtn").textContent="Saving...";
+
+try{
+let imageUrl=editingImage;
+
+// UPLOAD IMAGE TO SUPABASE STORAGE
+
+if(file){
+const extension=file.type==="image/png"?"png":
+file.type==="image/webp"?"webp":"jpg";
+
+const path=currentUser.id+"/"+
+Date.now()+"-"+
+Math.random().toString(36).slice(2,9)+"."+extension;
+
+const {error:uploadError}=await client.storage
+.from(BUCKET_NAME)
+.upload(path,file,{
+cacheControl:"3600",
+upsert:false,
+contentType:file.type
+});
+
+if(uploadError) throw uploadError;
+
+const {data:publicData}=client.storage
+.from(BUCKET_NAME)
+.getPublicUrl(path);
+
+imageUrl=publicData.publicUrl;
+}
+
+const productData={
+name,
+category,
+price,
+description,
+stock,
+image_url:imageUrl,
+is_active:true
+};
+
+let result;
+
+if(editingId){
+result=await client
+.from("products")
+.update(productData)
+.eq("id",editingId);
+}else{
+result=await client
+.from("products")
+.insert(productData);
+}
+
+if(result.error) throw result.error;
+
+resetForm();
+
+showMessage(
+wasEditing?"Product updated successfully!":"Product added successfully!",
+"success"
+);
+
+await loadProducts();
+
+}catch(error){
+showMessage("Could not save product: "+error.message,"error");
+
+}finally{
+$("saveBtn").disabled=false;
+$("saveBtn").textContent=editingId?"Update Product":"Save Product";
+}
+});
+
+// EDIT / DELETE BUTTONS
+
+$("productList").addEventListener("click",async event=>{
+const editButton=event.target.closest("[data-edit]");
+const deleteButton=event.target.closest("[data-delete]");
+
+if(editButton){
+const product=productsCache.find(
+item=>String(item.id)===editButton.dataset.edit
+);
+if(product) editProduct(product);
+}
+
+if(deleteButton){
+await deleteProduct(deleteButton.dataset.delete);
+}
+});
+
+// DELETE PRODUCT
+
+async function deleteProduct(id){
+if(!client||!currentUser) return;
+
+if(!window.confirm("Are you sure you want to permanently delete this product?")) return;
+
+hideMessage();
+
+try{
+const {error}=await client
+.from("products")
+.delete()
+.eq("id",id);
+
+if(error) throw error;
+
+if(String(editingId)===String(id)){
+resetForm();
+}
+
+showMessage("Product deleted successfully.","success");
+await loadProducts();
+
+}catch(error){
+showMessage("Delete failed: "+error.message,"error");
+}
+}
+
+// START APPLICATION
+
+async function startAdmin(){
+try{
+initializeSupabase();
+
+const {data,error}=await client.auth.getSession();
+if(error) throw error;
+
+if(data.session&&data.session.user){
+await showDashboard(data.session.user);
+}else{
+showLogin();
+}
+
+}catch(error){
+showLogin();
+showMessage("Initialization error: "+error.message,"error");
+}
 }
 
 startAdmin();
 
 </script>
-
 </body>
 </html>
- 
