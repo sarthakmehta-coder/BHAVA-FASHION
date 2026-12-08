@@ -1,417 +1,518 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BHAVA FASHION | Udaipur</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#171717">
+  <title>BHAVA FASHION | Clothing Store</title>
+  <meta name="description" content="Explore the latest collection of clothes and fashion accessories at BHAVA FASHION. Order directly on WhatsApp.">
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supabase-config.js"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-<style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f7f7f7;
+      color: #222;
+    }
 
-body {
-  font-family: Arial, sans-serif;
-  background: #f7f7f7;
-  color: #222;
-}
+    header {
+      background: #171717;
+      color: white;
+      padding: 15px 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
 
-header {
-  background: #171717;
-  color: white;
-  padding: 18px 15px;
-  text-align: center;
-}
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
 
-.logo {
-  width: 100px;
-  height: 100px;
-  object-fit: contain;
-  background: white;
-  border-radius: 50%;
-  padding: 5px;
-  margin-bottom: 8px;
-}
+    .brand img {
+      width: 55px;
+      height: 55px;
+      object-fit: contain;
+      background: white;
+      border-radius: 8px;
+    }
 
-header h1 {
-  font-size: 27px;
-  letter-spacing: 2px;
-}
+    .brand h1 {
+      font-size: 23px;
+      letter-spacing: 1px;
+    }
 
-header p {
-  color: #ddd;
-  margin-top: 6px;
-  font-size: 14px;
-}
+    .brand p {
+      font-size: 11px;
+      color: #ccc;
+      margin-top: 4px;
+    }
 
-nav {
-  background: white;
-  padding: 13px 8px;
-  text-align: center;
-  border-bottom: 1px solid #ddd;
-}
+    .header-tag {
+      font-size: 13px;
+      color: #eee;
+    }
 
-nav a {
-  color: #222;
-  text-decoration: none;
-  margin: 0 10px;
-  font-weight: bold;
-  font-size: 14px;
-}
+    .hero {
+      background: #252525;
+      color: white;
+      text-align: center;
+      padding: 55px 15px;
+    }
 
-.hero {
-  background: #e9e3d9;
-  padding: 35px 15px;
-  text-align: center;
-}
+    .hero h2 {
+      font-size: clamp(27px, 5vw, 42px);
+      margin-bottom: 12px;
+    }
 
-.hero h2 {
-  font-size: 27px;
-  margin-bottom: 10px;
-}
+    .hero p {
+      color: #ddd;
+      font-size: 15px;
+      line-height: 1.6;
+    }
 
-.hero p {
-  color: #555;
-  font-size: 15px;
-}
+    .shop-section {
+      max-width: 1200px;
+      margin: auto;
+      padding: 35px 18px;
+    }
 
-.container {
-  max-width: 1100px;
-  margin: auto;
-  padding: 25px 15px;
-}
+    .section-heading {
+      text-align: center;
+      font-size: 27px;
+      margin-bottom: 22px;
+    }
 
-.section-title {
-  text-align: center;
-  margin-bottom: 20px;
-  font-size: 24px;
-}
+    .search-box {
+      width: 100%;
+      max-width: 550px;
+      display: block;
+      margin: 0 auto 20px;
+      padding: 14px 16px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 15px;
+      outline: none;
+    }
 
-.search-box {
-  width: 100%;
-  padding: 13px;
-  border: 1px solid #ccc;
-  border-radius: 7px;
-  margin-bottom: 15px;
-  font-size: 15px;
-}
+    .search-box:focus {
+      border-color: #222;
+    }
 
-.categories {
-  display: flex;
-  gap: 8px;
-  overflow-x: auto;
-  padding-bottom: 15px;
-}
+    .categories {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-bottom: 28px;
+    }
 
-.category-btn {
-  border: 1px solid #222;
-  background: white;
-  padding: 9px 14px;
-  border-radius: 20px;
-  white-space: nowrap;
-  cursor: pointer;
-}
+    .category-btn {
+      border: 1px solid #222;
+      background: white;
+      color: #222;
+      padding: 9px 17px;
+      border-radius: 25px;
+      cursor: pointer;
+      font-size: 13px;
+    }
 
-.category-btn.active {
-  background: #222;
-  color: white;
-}
+    .category-btn.active,
+    .category-btn:hover {
+      background: #222;
+      color: white;
+    }
 
-.products {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
-  gap: 15px;
-}
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 20px;
+    }
 
-.product {
-  background: white;
-  border-radius: 9px;
-  overflow: hidden;
-  box-shadow: 0 2px 8px #00000012;
-}
+    .product-card {
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+      transition: transform 0.2s;
+    }
 
-.product img {
-  width: 100%;
-  height: 190px;
-  object-fit: cover;
-  background: #eee;
-}
+    .product-card:hover {
+      transform: translateY(-4px);
+    }
 
-.product-info {
-  padding: 12px;
-}
+    .product-image {
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+      background: #eee;
+      display: block;
+    }
 
-.product h3 {
-  font-size: 16px;
-  margin-bottom: 7px;
-}
+    .product-info {
+      padding: 15px;
+    }
 
-.product .category {
-  color: #777;
-  font-size: 12px;
-  margin-bottom: 7px;
-}
+    .product-info h3 {
+      font-size: 17px;
+      margin-bottom: 7px;
+    }
 
-.price {
-  font-size: 18px;
-  font-weight: bold;
-  margin-bottom: 10px;
-}
+    .product-category {
+      color: #777;
+      font-size: 12px;
+      margin-bottom: 9px;
+      text-transform: capitalize;
+    }
 
-.description {
-  color: #666;
-  font-size: 13px;
-  margin-bottom: 10px;
-}
+    .product-description {
+      color: #666;
+      font-size: 13px;
+      line-height: 1.5;
+      margin-bottom: 10px;
+    }
 
-.order-btn {
-  display: block;
-  background: #168b48;
-  color: white;
-  text-decoration: none;
-  text-align: center;
-  padding: 10px;
-  border-radius: 5px;
-  font-weight: bold;
-  font-size: 14px;
-}
+    .price {
+      font-size: 19px;
+      font-weight: bold;
+      margin-bottom: 13px;
+    }
 
-.status {
-  text-align: center;
-  padding: 30px 10px;
-  color: #555;
-  grid-column: 1 / -1;
-}
+    .order-btn {
+      display: block;
+      text-align: center;
+      background: #171717;
+      color: white;
+      text-decoration: none;
+      padding: 11px;
+      border-radius: 6px;
+      font-size: 14px;
+    }
 
-.about {
-  background: white;
-  text-align: center;
-  padding: 30px 15px;
-  line-height: 1.8;
-}
+    .order-btn:hover {
+      background: #333;
+    }
 
-footer {
-  background: #171717;
-  color: white;
-  text-align: center;
-  padding: 22px 12px;
-  line-height: 1.8;
-  font-size: 14px;
-}
+    .status-message {
+      text-align: center;
+      padding: 35px 10px;
+      color: #666;
+      grid-column: 1 / -1;
+      line-height: 1.6;
+    }
 
-footer a {
-  color: white;
-}
+    .about {
+      background: white;
+      text-align: center;
+      padding: 35px 18px;
+      line-height: 1.8;
+    }
 
-@media(max-width: 400px) {
-  .products {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .product img {
-    height: 155px;
-  }
-}
-</style>
+    .about h2 {
+      margin-bottom: 12px;
+    }
+
+    footer {
+      background: #171717;
+      color: white;
+      text-align: center;
+      padding: 22px 15px;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    @media (max-width: 480px) {
+      header {
+        padding: 13px 4%;
+      }
+
+      .brand h1 {
+        font-size: 19px;
+      }
+
+      .header-tag {
+        display: none;
+      }
+
+      .products {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .product-image {
+        height: 175px;
+      }
+
+      .product-info {
+        padding: 11px;
+      }
+
+      .product-info h3 {
+        font-size: 15px;
+      }
+
+      .price {
+        font-size: 17px;
+      }
+
+      .category-btn {
+        padding: 8px 12px;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-<header>
-  <img src="bhava-logo.jpg" class="logo" alt="BHAVA FASHION Logo">
-  <h1>BHAVA FASHION</h1>
-  <p>Style That Defines You</p>
-</header>
+  <header>
+    <div class="brand">
+      <img src="bhava-logo.jpg" alt="BHAVA FASHION Logo">
+      <div>
+        <h1>BHAVA FASHION</h1>
+        <p>STYLE THAT DEFINES YOU</p>
+      </div>
+    </div>
+    <div class="header-tag">Your Fashion Destination</div>
+  </header>
 
-<nav>
-  <a href="#home">Home</a>
-  <a href="#products">Products</a>
-  <a href="#about">About Us</a>
-</nav>
+  <section class="hero">
+    <h2>Welcome to BHAVA FASHION</h2>
+    <p>Discover your style. Explore our latest collection.</p>
+  </section>
 
-<section class="hero" id="home">
-  <h2>Welcome to BHAVA FASHION</h2>
-  <p>Discover your style. Find your fashion.</p>
-</section>
+  <main class="shop-section">
+    <h2 class="section-heading">Our Collection</h2>
 
-<main class="container" id="products">
-  <h2 class="section-title">Our Collection</h2>
+    <input
+      type="search"
+      id="searchInput"
+      class="search-box"
+      placeholder="Search products..."
+      aria-label="Search products"
+    >
 
-  <input
-    type="search"
-    id="search"
-    class="search-box"
-    placeholder="Search products..."
-  >
+    <div class="categories" id="categories">
+      <button class="category-btn active" data-category="all">All</button>
+      <button class="category-btn" data-category="t-shirt">T-Shirts</button>
+      <button class="category-btn" data-category="shirt">Shirts</button>
+      <button class="category-btn" data-category="jeans">Jeans</button>
+      <button class="category-btn" data-category="trouser">Trousers</button>
+      <button class="category-btn" data-category="jacket">Jackets</button>
+      <button class="category-btn" data-category="goggles">Goggles</button>
+      <button class="category-btn" data-category="purse">Purses</button>
+      <button class="category-btn" data-category="belt">Belts</button>
+    </div>
 
-  <div class="categories" id="categories">
-    <button class="category-btn active" data-category="All">All</button>
-    <button class="category-btn" data-category="T-Shirts">T-Shirts</button>
-    <button class="category-btn" data-category="Shirts">Shirts</button>
-    <button class="category-btn" data-category="Jeans">Jeans</button>
-    <button class="category-btn" data-category="Trousers">Trousers</button>
-    <button class="category-btn" data-category="Jackets">Jackets</button>
-    <button class="category-btn" data-category="Goggles">Goggles</button>
-    <button class="category-btn" data-category="Purses">Purses</button>
-    <button class="category-btn" data-category="Belts">Belts</button>
-  </div>
+    <div class="products" id="products">
+      <div class="status-message">Loading products...</div>
+    </div>
+  </main>
 
-  <div class="products" id="product-list">
-    <p class="status">Loading products...</p>
-  </div>
-</main>
+  <section class="about">
+    <h2>About BHAVA FASHION</h2>
+    <p>
+      Find your favourite fashion collection at BHAVA FASHION.
+      Explore clothing and accessories for your everyday style.
+    </p>
+    <p>
+      <strong>Address:</strong>
+      Sector 3, Opposite Swagat Vatika, Udaipur
+    </p>
+  </section>
 
-<section class="about" id="about">
-  <h2>About BHAVA FASHION</h2>
-  <p>
-    Your destination for stylish clothing and fashion accessories.
-    Visit our store in Udaipur.
-  </p>
-  <p><b>Delivery:</b> Store Pickup</p>
-  <p><b>Address:</b> Sector 3, Opposite Swagat Vatika, Udaipur</p>
-</section>
+  <footer>
+    <p><strong>BHAVA FASHION</strong></p>
+    <p>Thank you for visiting our store!</p>
+    <p>© <span id="year"></span> BHAVA FASHION. All Rights Reserved.</p>
+  </footer>
 
-<footer>
-  <p><b>BHAVA FASHION</b></p>
-  <p>Sector 3, Opposite Swagat Vatika, Udaipur</p>
-  <p>Store Pickup Available</p>
-  <p>WhatsApp: 8440836048</p>
-  <p>© 2026 BHAVA FASHION. All Rights Reserved.</p>
-</footer>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
 
-<script>
-const productList = document.getElementById("product-list");
-const searchInput = document.getElementById("search");
+  <script>
+    const WHATSAPP_NUMBER = "918440836048";
 
-let allProducts = [];
-let selectedCategory = "All";
+    const productsContainer = document.getElementById("products");
+    const searchInput = document.getElementById("searchInput");
+    const categoryButtons = document.querySelectorAll(".category-btn");
 
-function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#039;"
-  })[char]);
-}
+    let allProducts = [];
+    let selectedCategory = "all";
 
-function showMessage(message) {
-  productList.innerHTML =
-    `<p class="status">${escapeHTML(message)}</p>`;
-}
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
 
-function renderProducts() {
-  const search = searchInput.value.toLowerCase().trim();
+    function showMessage(message) {
+      productsContainer.replaceChildren();
 
-  const filtered = allProducts.filter(product => {
-    const matchesCategory =
-      selectedCategory === "All" ||
-      product.category === selectedCategory;
+      const div = document.createElement("div");
+      div.className = "status-message";
+      div.textContent = message;
 
-    const matchesSearch =
-      String(product.name || "").toLowerCase().includes(search) ||
-      String(product.category || "").toLowerCase().includes(search);
-
-    return matchesCategory && matchesSearch;
-  });
-
-  if (filtered.length === 0) {
-    showMessage("No products available yet. Please visit again soon!");
-    return;
-  }
-
-  productList.innerHTML = filtered.map(product => {
-    const name = escapeHTML(product.name);
-    const category = escapeHTML(product.category);
-    const description = escapeHTML(product.description || "");
-    const image = product.image_url
-      ? escapeHTML(product.image_url)
-      : "";
-
-    const price = Number(product.price);
-    const validPrice = Number.isFinite(price) && price >= 0;
-
-    const message =
-      `Hello BHAVA FASHION! I want to order: ${product.name}. Price: ₹${validPrice ? price : "Please confirm"}.`;
-
-    const whatsapp =
-      "https://wa.me/918440836048?text=" +
-      encodeURIComponent(message);
-
-    return `
-      <article class="product">
-        ${
-          image
-          ? `<img src="${image}" alt="${name}" loading="lazy">`
-          : `<div style="height:190px;background:#eee;display:grid;place-items:center;color:#777">No Image</div>`
-        }
-        <div class="product-info">
-          <h3>${name}</h3>
-          <p class="category">${category}</p>
-          <p class="price">
-            ${validPrice ? "₹" + price.toLocaleString("en-IN") : "Price on request"}
-          </p>
-          <p class="description">${description}</p>
-          <a class="order-btn" href="${whatsapp}" target="_blank" rel="noopener">
-            Order on WhatsApp
-          </a>
-        </div>
-      </article>
-    `;
-  }).join("");
-}
-
-async function loadProducts() {
-  try {
-    if (!window.supabase || !window.BHAVA_SUPABASE_URL ||
-        !window.BHAVA_SUPABASE_ANON_KEY) {
-      showMessage("Supabase configuration not found. Please check supabase-config.js.");
-      return;
+      productsContainer.appendChild(div);
     }
 
-    const client = window.supabase.createClient(
-      window.BHAVA_SUPABASE_URL,
-      window.BHAVA_SUPABASE_ANON_KEY
-    );
+    function normalizeCategory(category) {
+      return String(category || "")
+        .trim()
+        .toLowerCase()
+        .replace(/[\s_]+/g, "-");
+    }
 
-    const { data, error } = await client
-      .from("products")
-      .select("id,name,category,description,price,image_url,stock,is_active,created_at")
-      .eq("is_active", true)
-      .order("created_at", { ascending: false });
+    function createProductCard(product) {
+      const card = document.createElement("article");
+      card.className = "product-card";
 
-    if (error) throw error;
+      const img = document.createElement("img");
+      img.className = "product-image";
+      img.alt = product.name || "Product image";
+      img.loading = "lazy";
+      img.src = product.image_url || "";
 
-    allProducts = data || [];
-    renderProducts();
+      img.onerror = () => {
+        img.removeAttribute("src");
+        img.alt = "Image unavailable";
+      };
 
-  } catch (error) {
-    console.error("Product loading error:", error);
-    showMessage("Products could not be loaded. Please try again later.");
-  }
-}
+      const info = document.createElement("div");
+      info.className = "product-info";
 
-searchInput.addEventListener("input", renderProducts);
+      const name = document.createElement("h3");
+      name.textContent = product.name || "Unnamed Product";
 
-document.querySelectorAll(".category-btn").forEach(button => {
-  button.addEventListener("click", () => {
-    document.querySelectorAll(".category-btn").forEach(btn =>
-      btn.classList.remove("active")
-    );
+      const category = document.createElement("p");
+      category.className = "product-category";
+      category.textContent = product.category || "Fashion";
 
-    button.classList.add("active");
-    selectedCategory = button.dataset.category;
-    renderProducts();
-  });
-});
+      const description = document.createElement("p");
+      description.className = "product-description";
+      description.textContent = product.description || "";
 
-loadProducts();
-</script>
+      const price = document.createElement("p");
+      price.className = "price";
+      price.textContent =
+        product.price !== null && product.price !== undefined
+          ? "₹" + product.price
+          : "Price on request";
+
+      const orderButton = document.createElement("a");
+      orderButton.className = "order-btn";
+      orderButton.textContent = "Order on WhatsApp";
+      orderButton.href =
+        "https://wa.me/" + WHATSAPP_NUMBER +
+        "?text=" + encodeURIComponent(
+          "Hello BHAVA FASHION! I want to order:\n" +
+          (product.name || "Product") +
+          "\nPrice: " +
+          (product.price ?? "Not listed")
+        );
+
+      orderButton.target = "_blank";
+      orderButton.rel = "noopener noreferrer";
+
+      info.append(name, category, description, price, orderButton);
+      card.append(img, info);
+
+      return card;
+    }
+
+    function renderProducts() {
+      const searchTerm = searchInput.value.trim().toLowerCase();
+
+      const filteredProducts = allProducts.filter(product => {
+        const matchesCategory =
+          selectedCategory === "all" ||
+          normalizeCategory(product.category) === selectedCategory;
+
+        const searchableText = [
+          product.name,
+          product.category,
+          product.description
+        ].join(" ").toLowerCase();
+
+        const matchesSearch = searchableText.includes(searchTerm);
+
+        return matchesCategory && matchesSearch;
+      });
+
+      productsContainer.replaceChildren();
+
+      if (filteredProducts.length === 0) {
+        showMessage("No products found. Please try another search.");
+        return;
+      }
+
+      filteredProducts.forEach(product => {
+        productsContainer.appendChild(createProductCard(product));
+      });
+    }
+
+    async function loadProducts() {
+      try {
+        if (!window.BHAVA_SUPABASE_URL ||
+            !window.BHAVA_SUPABASE_ANON_KEY) {
+          throw new Error("Supabase configuration is missing.");
+        }
+
+        if (!window.supabase ||
+            typeof window.supabase.createClient !== "function") {
+          throw new Error("Supabase library could not be loaded.");
+        }
+
+        const supabaseClient = window.supabase.createClient(
+          window.BHAVA_SUPABASE_URL,
+          window.BHAVA_SUPABASE_ANON_KEY
+        );
+
+        const { data, error } = await supabaseClient
+          .from("products")
+          .select("*")
+          .eq("is_active", true)
+          .order("created_at", { ascending: false });
+
+        if (error) {
+          throw error;
+        }
+
+        allProducts = data || [];
+        renderProducts();
+
+        if (allProducts.length === 0) {
+          showMessage("No products available right now. Please visit again soon.");
+        }
+
+      } catch (error) {
+        console.error("Product loading error:", error);
+        showMessage(
+          "Unable to load products right now. Please try again later."
+        );
+      }
+    }
+
+    searchInput.addEventListener("input", renderProducts);
+
+    categoryButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        categoryButtons.forEach(btn => btn.classList.remove("active"));
+
+        button.classList.add("active");
+        selectedCategory = button.dataset.category;
+
+        renderProducts();
+      });
+    });
+
+    loadProducts();
+  </script>
 
 </body>
 </html>
